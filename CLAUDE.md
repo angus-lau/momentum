@@ -56,13 +56,16 @@ Read before working: `AUTOMATIONS.md` (what is scripted and how), `XORO_API.md` 
   went to 2900 by mistake); the fixed MSP/DIV ones (~$584 / $514) = Simon → 2900.
 - **Time Token = "Dong Guan Zhen Shang"** on wires (Time Token's Dongguan factory): book Dongguan Zhenshang wire
   prepayments under vendor **TIME TOKEN COMPANY LIMITED** (341) so they can be applied to Time Token bills.
+- **NordVPN** (Simon's VPN + antivirus, annual, US$149.88, auto-renews ~Jan 15 on **Amex Blue 1005**) = business
+  software → **7520 Dues, Memberships and Subscriptions**, not 2900 (Simon, 2026-12-17).
 - **Livingston** debits are duties (7020); a large Livingston *credit* is a tariff (IEEPA) refund → Cr 7020.
 - **Restaurants on any card → 7320 Meals and Entertainment** (user, 2026-11-19): business expense, not 2900.
 - **Property tax** (1140 W 7th Ave, City of Vancouver): accrue monthly Dr 7690 / Cr 2120 (vendor City of Vancouver)
   $2,215.50 = 2026 tax est. 26,586 / 12 (FY2027 from Aug 2026, JE017583–585). Feb advance + July balance payments clear 2120.
 - **CAD deposits use rate 1** (Service Centre). A USD rate on a CAD deposit inflates it and blocks the rec.
-- **Item receipts → bills**: convert in place (`editEntityWithCustomFlag` `receiptTobill` → Bill page →
-  `updateBill`), keeping the receipt date as bill date. Then apply vendor prepayments (1321) on Bill Payment.
+- **Item receipts → bills**: `python3 receipt_bills.py` (dry run) → `--send`. API only, no Chrome: converts in place
+  via `updateBill` (TypeId 20), bill date = receipt date. Xoro ignores `SimulatationFlag` there. Then apply vendor
+  prepayments (1321) on Bill Payment. (17 receipts converted 2026-12-17.)
 
 ## Lessons from Sep 2026 (check these first next time)
 - Before booking a vendor payment, look for an existing bill/prepayment under the vendor's exact name
