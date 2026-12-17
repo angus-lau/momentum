@@ -25,9 +25,12 @@ Read before working: `AUTOMATIONS.md` (what is scripted and how), `XORO_API.md` 
 3. **Payouts**: Shopify SC + Consolidated (`shopify_deposits.py`, then `--retry` after fixing missing orders),
    Stripe, Afterpay, PayPal (`paypal_deposits.py`), Amazon (workbook, `amazon_sheet_exports.py <from> <to>`).
 4. **Bills**: Ceridian (`ceridian_bills.py`), Formula (`formula_bills.py`), others via `bills.py`.
-   **Landed cost**: inbound freight/duty (DHL `E10*`, FedEx, Livingston) goes into item cost on the receipt via
-   `xoro_cdp/landed_cost.js` (accrues 2145; code the carrier charge to 2145, not 7070/7020). GST stays an ITC.
-   2145 must net to 0. See AUTOMATIONS.md *Landed cost*.
+   **Landed cost**: when the user adds carrier files (DHL 4002 + `E10*`, FedEx A2, Livingston, UPS, Scan Global),
+   triage **every** charge: inbound import → match to a supplier bill by customs value = bill total and add to item
+   cost (`xoro_cdp/landed_cost_bill.js` on a bill, `landed_cost.js` on a receipt; accrues 2145; carrier card line → 2145,
+   not 7070/7020); outbound / EU-UK VAT → normal expense or `dhl_bill.py`; inbound with no matching bill → flag to the
+   user. GST stays an ITC. 2145 must net to 0. USD carriers (Livingston, Scan Global → 2146) not scripted yet: say so.
+   See AUTOMATIONS.md *Landed cost*.
 5. **Recs**: user ticks in Xoro; help find matches with `xoro_ye_recon.fetch()` / `outstanding()`.
 6. **SMWCO** in QuickBooks (`qbo_api.py`): reconcile 1142 Checking (1448) → P&L Net Operating Income →
    fulfillment worksheet (`Accounting Docs/Fulfillment Fees Worksheet - bill to Corp from Company.xlsx`,
